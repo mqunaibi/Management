@@ -15,7 +15,8 @@ class Meeting(Document):
                 "name": ["!=", self.name],
                 "meeting_date": self.meeting_date,
                 "meeting_time": self.meeting_time,
-                "location": self.location
+                "location": self.location,
+                "docstatus": ["!=", 2],
             }
         )
 
@@ -45,7 +46,7 @@ class Meeting(Document):
         <tr><td style="padding:5px;"><strong>التاريخ:</strong></td><td>{self.meeting_date or 'غير محدد'}</td></tr>
         <tr><td style="padding:5px;"><strong>الوقت:</strong></td><td>{self.meeting_time or 'غير محدد'} - {self.end_time or ''}</td></tr>
         <tr><td style="padding:5px;"><strong>الموقع:</strong></td><td>{self.location or 'غير محدد'}</td></tr>
-        <tr><td style="padding:5px;"><strong>رابط الاجتماع:</strong></td><td><a href="{self.meeting_url}">{self.meeting_url}</a></td></tr>
+        <tr><td style="padding:5px;"><strong>رابط الاجتماع:</strong></td><td>{f'<a href="{self.meeting_url}">{self.meeting_url}</a>' if self.meeting_url else 'غير محدد'}</td></tr>
         <tr><td style="padding:5px;"><strong>الموضوع:</strong></td><td>{self.meeting_subject or 'غير محدد'}</td></tr>
         <tr><td style="padding:5px;"><strong>الحضور:</strong></td><td>{attendee.attendee_name}</td></tr>
         <tr><td style="padding:5px;"><strong>اسم مدير الاجتماع:</strong></td><td>{self.meeting_manager or 'غير محدد'}</td></tr>
